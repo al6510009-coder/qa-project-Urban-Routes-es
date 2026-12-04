@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 import time
 
+=======
+>>>>>>> 5d24c8d51d5ae1865eda9a2c288901dde7937f4f
 import data
 from selenium import webdriver
 from selenium.webdriver import Keys
@@ -39,6 +42,7 @@ def retrieve_phone_code(driver) -> str:
 class UrbanRoutesPage:
     from_field = (By.ID, 'from')
     to_field = (By.ID, 'to')
+<<<<<<< HEAD
     button_taxi = (By.CSS_SELECTOR, "button.button.round")
 
     comfort_tariff_button = (By.CSS_SELECTOR, "img[alt='Comfort']")
@@ -179,15 +183,21 @@ class UrbanRoutesPage:
                 self.driver_information
             )
         )
+=======
+>>>>>>> 5d24c8d51d5ae1865eda9a2c288901dde7937f4f
 
     def __init__(self, driver):
         self.driver = driver
 
     def set_from(self, from_address):
+<<<<<<< HEAD
         visibilyt_from = WebDriverWait(self.driver, 10).until(
         expected_conditions.element_to_be_clickable(self.from_field)
         )
         visibilyt_from.send_keys(from_address)
+=======
+        self.driver.find_element(*self.from_field).send_keys(from_address)
+>>>>>>> 5d24c8d51d5ae1865eda9a2c288901dde7937f4f
 
     def set_to(self, to_address):
         self.driver.find_element(*self.to_field).send_keys(to_address)
@@ -210,11 +220,16 @@ class TestUrbanRoutes:
         from selenium.webdriver import DesiredCapabilities
         capabilities = DesiredCapabilities.CHROME
         capabilities["goog:loggingPrefs"] = {'performance': 'ALL'}
+<<<<<<< HEAD
         cls.driver = webdriver.Chrome()
+=======
+        cls.driver = webdriver.Chrome(desired_capabilities=capabilities)
+>>>>>>> 5d24c8d51d5ae1865eda9a2c288901dde7937f4f
 
     def test_set_route(self):
         self.driver.get(data.urban_routes_url)
         routes_page = UrbanRoutesPage(self.driver)
+<<<<<<< HEAD
         routes_page.set_from(data.address_from)
         routes_page.set_to(data.address_to)
         assert routes_page.get_from() == data.address_from
@@ -400,6 +415,14 @@ class TestUrbanRoutes:
 
         assert driver_information.is_displayed()
         assert driver_information.text != ""
+=======
+        address_from = data.address_from
+        address_to = data.address_to
+        routes_page.set_route(address_from, address_to)
+        assert routes_page.get_from() == address_from
+        assert routes_page.get_to() == address_to
+
+>>>>>>> 5d24c8d51d5ae1865eda9a2c288901dde7937f4f
 
     @classmethod
     def teardown_class(cls):
