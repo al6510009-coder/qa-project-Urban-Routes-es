@@ -1,4 +1,3 @@
-Aquí tienes el contenido completo para tu archivo **README.md**, basado en tu proyecto Urban Routes y en el código de `main.py` y `data.py`.
 
 # Proyecto de pruebas automatizadas – Urban Routes
 
@@ -60,9 +59,9 @@ Verificar que el archivo data.py contenga la URL de Urban Routes y los datos nec
 
 Desde la terminal, ubicada en la carpeta principal del proyecto, ejecutar:
 
-
+```
 pytest main.py
-
+```
 
 ### 5. Ejecutar una prueba específica
 
@@ -83,4 +82,3 @@ Al finalizar la ejecución, Pytest mostrará en la terminal el resultado de las 
 
 Los resultados permiten identificar si las funcionalidades automatizadas se ejecutan según lo esperado.
 
-**Importante:** guarda el archivo con el nombre README.md en la carpeta principal del proyecto, al mismo nivel que main.py y data.py.
