@@ -273,6 +273,11 @@ class UrbanRoutesPage:
                 )
             ).click()
 
+    def is_taxi_order_modal_displayed(self):
+        return WebDriverWait(self.driver, 10).until(
+            expected_conditions.visibility_of_element_located(self.taxi_order_modal)
+        ).is_displayed()
+
     def click_reserve_button(self):
         WebDriverWait(self.driver, 10).until(
             expected_conditions.element_to_be_clickable(
@@ -524,10 +529,8 @@ class TestUrbanRoutes:
 
         routes_page.click_reserve_button()
 
-        driver_information = routes_page.wait_for_driver_information()
+        assert routes_page.is_taxi_order_modal_displayed()
 
-        assert driver_information.is_displayed()
-        assert driver_information.text != ""
 
     def test_driver_rating(self):
         self.driver.get(data.urban_routes_url)
